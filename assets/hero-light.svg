@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="224" viewBox="0 0 880 224" role="img" aria-label="Abdel-Hamid Mahamat Louki — Computer Engineering Student, Security and Risk Management">
+  <defs>
+    <pattern id="dotGridHero_light" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="0.9" fill="#E4E4E7"/>
+    </pattern>
+    <linearGradient id="glassHero_light" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F4F4F6"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Clear-tech outer shell -->
+  <rect x="0.75" y="0.75" width="878.5" height="222.5" rx="18" fill="url(#glassHero_light)" stroke="#DCDCE0" stroke-width="1.2"/>
+  <rect x="1.5" y="1.5" width="877" height="221" rx="17" fill="url(#dotGridHero_light)" opacity="0.65"/>
+  <!-- Top glass highlight -->
+  <line x1="22" y1="2.2" x2="858" y2="2.2" stroke="#FFFFFF" stroke-width="1" opacity="0.7"/>
+
+  <!-- Registration crosshairs -->
+  <line x1="14.5" y1="18" x2="21.5" y2="18" stroke="#C4C4CC" stroke-width="1"/><line x1="18" y1="14.5" x2="18" y2="21.5" stroke="#C4C4CC" stroke-width="1"/>
+  <line x1="858.5" y1="18" x2="865.5" y2="18" stroke="#C4C4CC" stroke-width="1"/><line x1="862" y1="14.5" x2="862" y2="21.5" stroke="#C4C4CC" stroke-width="1"/>
+  <line x1="14.5" y1="206" x2="21.5" y2="206" stroke="#C4C4CC" stroke-width="1"/><line x1="18" y1="202.5" x2="18" y2="209.5" stroke="#C4C4CC" stroke-width="1"/>
+  <line x1="858.5" y1="206" x2="865.5" y2="206" stroke="#C4C4CC" stroke-width="1"/><line x1="862" y1="202.5" x2="862" y2="209.5" stroke="#C4C4CC" stroke-width="1"/>
+
+  <!-- Top telemetry header strip -->
+  <line x1="0.75" y1="44" x2="879.25" y2="44" stroke="#DCDCE0" stroke-width="1"/>
+  <circle cx="38" cy="22.5" r="4" fill="#D71921"/>
+  <text x="50" y="26.5" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Mono', 'Menlo', 'Consolas', monospace" font-size="11" font-weight="600" letter-spacing="1.6" fill="#0A0A0C">SYS.PROFILE // @DIRDAYMI</text>
+
+  <text x="598" y="26.5" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Mono', 'Menlo', 'Consolas', monospace" font-size="10.5" letter-spacing="1.2" fill="#71717A" text-anchor="end">CASABLANCA · 33.57°N</text>
+  <rect x="616" y="11" width="234" height="23" rx="11.5" fill="#FFFFFF" stroke="#DCDCE0" stroke-width="1"/>
+  <circle cx="630" cy="22.5" r="3" fill="#D71921"/>
+  <text x="640" y="26" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Mono', 'Menlo', 'Consolas', monospace" font-size="10" font-weight="600" letter-spacing="1.1" fill="#0A0A0C">STATUS: OPEN · PFE 2027</text>
+
+  <!-- Main identity block -->
+  <text x="38" y="88" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Mono', 'Menlo', 'Consolas', monospace" font-size="10.5" letter-spacing="1.8" fill="#71717A">[ 00 / IDENTITY ]</text>
+  <text x="38" y="128" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="38" font-weight="700" letter-spacing="-1.1" fill="#0A0A0C">Abdel-Hamid Mahamat Louki</text>
+  <text x="38" y="153" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Mono', 'Menlo', 'Consolas', monospace" font-size="12" font-weight="500" letter-spacing="0.9" fill="#3F3F46">COMPUTER ENGINEERING STUDENT  //  SECURITY &amp; RISK MANAGEMENT</text>
+
+  <!-- Minimal dot-matrix emblem -->
+  <rect x="724" y="56" width="102" height="98" rx="12" fill="#FFFFFF" stroke="#DCDCE0" stroke-width="1"/>
+  <circle cx="742" cy="72" r="1.4" fill="#E4E4E7"/><circle cx="753" cy="72" r="1.4" fill="#E4E4E7"/><circle cx="764" cy="72" r="2.7" fill="#0A0A0C"/><circle cx="775" cy="72" r="2.7" fill="#0A0A0C"/><circle cx="786" cy="72" r="2.7" fill="#0A0A0C"/><circle cx="797" cy="72" r="1.4" fill="#E4E4E7"/><circle cx="808" cy="72" r="1.4" fill="#E4E4E7"/><circle cx="742" cy="83" r="1.4" fill="#E4E4E7"/><circle cx="753" cy="83" r="2.7" fill="#0A0A0C"/><circle cx="764" cy="83" r="1.4" fill="#E4E4E7"/><circle cx="775" cy="83" r="1.4" fill="#E4E4E7"/><circle cx="786" cy="83" r="1.4" fill="#E4E4E7"/><circle cx="797" cy="83" r="2.7" fill="#0A0A0C"/><circle cx="808" cy="83" r="1.4" fill="#E4E4E7"/><circle cx="742" cy="94" r="2.7" fill="#0A0A0C"/><circle cx="753" cy="94" r="1.4" fill="#E4E4E7"/><circle cx="764" cy="94" r="1.4" fill="#E4E4E7"/><circle cx="775" cy="94" r="2.7" fill="#0A0A0C"/><circle cx="786" cy="94" r="1.4" fill="#E4E4E7"/><circle cx="797" cy="94" r="1.4" fill="#E4E4E7"/><circle cx="808" cy="94" r="2.7" fill="#0A0A0C"/><circle cx="742" cy="105" r="2.7" fill="#0A0A0C"/><circle cx="753" cy="105" r="1.4" fill="#E4E4E7"/><circle cx="764" cy="105" r="2.7" fill="#0A0A0C"/><circle cx="775" cy="105" r="3.4" fill="#D71921"/><circle cx="786" cy="105" r="2.7" fill="#0A0A0C"/><circle cx="797" cy="105" r="1.4" fill="#E4E4E7"/><circle cx="808" cy="105" r="2.7" fill="#0A0A0C"/><circle cx="742" cy="116" r="2.7" fill="#0A0A0C"/><circle cx="753" cy="116" r="1.4" fill="#E4E4E7"/><circle cx="764" cy="116" r="1.4" fill="#E4E4E7"/><circle cx="775" cy="116" r="2.7" fill="#0A0A0C"/><circle cx="786" cy="116" r="1.4" fill="#E4E4E7"/><circle cx="797" cy="116" r="1.4" fill="#E4E4E7"/><circle cx="808" cy="116" r="2.7" fill="#0A0A0C"/><circle cx="742" cy="127" r="1.4" fill="#E4E4E7"/><circle cx="753" cy="127" r="2.7" fill="#0A0A0C"/><circle cx="764" cy="127" r="1.4" fill="#E4E4E7"/><circle cx="775" cy="127" r="1.4" fill="#E4E4E7"/><circle cx="786" cy="127" r="1.4" fill="#E4E4E7"/><circle cx="797" cy="127" r="2.7" fill="#0A0A0C"/><circle cx="808" cy="127" r="1.4" fill="#E4E4E7"/><circle cx="742" cy="138" r="1.4" fill="#E4E4E7"/><circle cx="753" cy="138" r="1.4" fill="#E4E4E7"/><circle cx="764" cy="138" r="2.7" fill="#0A0A0C"/><circle cx="775" cy="138" r="2.7" fill="#0A0A0C"/><circle cx="786" cy="138" r="2.7" fill="#0A0A0C"/><circle cx="797" cy="138" r="1.4" fill="#E4E4E7"/><circle cx="808" cy="138" r="1.4" fill="#E4E4E7"/>
+  <text x="775" y="165" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Mono', 'Menlo', 'Consolas', monospace" font-size="8.5" letter-spacing="1.4" fill="#71717A" text-anchor="middle">SEC // NODE</text>
+
+  <!-- Bottom segmented metadata strip -->
+  <line x1="0.75" y1="178" x2="879.25" y2="178" stroke="#DCDCE0" stroke-width="1"/>
+  <line x1="294" y1="178" x2="294" y2="223.25" stroke="#DCDCE0" stroke-width="1"/>
+  <line x1="588" y1="178" x2="588" y2="223.25" stroke="#DCDCE0" stroke-width="1"/>
+
+  <text x="38" y="198" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Mono', 'Menlo', 'Consolas', monospace" font-size="9" letter-spacing="1.4" fill="#71717A">PRIMARY FOCUS</text>
+  <text x="38" y="213" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Mono', 'Menlo', 'Consolas', monospace" font-size="10.8" font-weight="600" letter-spacing="0.4" fill="#0A0A0C">INFRA · CLOUD · SOC · PKI</text>
+
+  <text x="314" y="198" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Mono', 'Menlo', 'Consolas', monospace" font-size="9" letter-spacing="1.4" fill="#71717A">INSTITUTION</text>
+  <text x="314" y="213" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Mono', 'Menlo', 'Consolas', monospace" font-size="10.8" font-weight="600" letter-spacing="0.4" fill="#0A0A0C">MUNDIAPOLIS · 5TH YEAR</text>
+
+  <text x="608" y="198" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Mono', 'Menlo', 'Consolas', monospace" font-size="9" letter-spacing="1.4" fill="#71717A">TARGET</text>
+  <text x="608" y="213" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Mono', 'Menlo', 'Consolas', monospace" font-size="10.8" font-weight="600" letter-spacing="0.4" fill="#0A0A0C">6-MONTH PFE · 2027</text>
+</svg>
