@@ -25,7 +25,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/contributions-month-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/contributions-month-light.svg" />
-  <img alt="DEC 2026 GitHub contributions: 97 total, 11 active days, peak 30 on 18 DEC" src="./assets/contributions-month-light.svg" width="100%" />
+  <img alt="DEC 2026 GitHub contributions: 99 total, 11 active days, peak 30 on 18 DEC" src="./assets/contributions-month-light.svg" width="100%" />
 </picture>
 
 <sub>`AUTO-UPDATED DAILY` &nbsp;·&nbsp; `WINDOW: 2026-12-01 → 2026-12-31` &nbsp;·&nbsp; `SNAPSHOT: 2026-12-21` &nbsp;·&nbsp; `INCLUDES PRIVATE CONTRIBUTIONS`</sub>
