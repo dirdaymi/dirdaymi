@@ -33,9 +33,31 @@ query($login: String!, $from: DateTime!, $to: DateTime!) {
     contributionsCollection(from: $from, to: $to) {
       totalCommitContributions
       totalPullRequestContributions
+      totalPullRequestReviewContributions
       totalIssueContributions
       totalRepositoryContributions
       restrictedContributionsCount
+      commitContributionsByRepository(maxRepositories: 100) {
+        repository { isPrivate }
+        contributions { totalCount }
+      }
+      pullRequestContributionsByRepository(maxRepositories: 100) {
+        repository { isPrivate }
+        contributions { totalCount }
+      }
+      pullRequestReviewContributionsByRepository(maxRepositories: 100) {
+        repository { isPrivate }
+        contributions { totalCount }
+      }
+      issueContributionsByRepository(maxRepositories: 100) {
+        repository { isPrivate }
+        contributions { totalCount }
+      }
+      repositoryContributions(first: 100) {
+        nodes {
+          repository { isPrivate }
+        }
+      }
       contributionCalendar {
         totalContributions
         weeks {
@@ -164,9 +186,41 @@ def compute_stats(cc: dict, today: dt.date) -> dict:
     total = int(cc["contributionCalendar"]["totalContributions"])
     commits = int(cc["totalCommitContributions"])
     prs = int(cc["totalPullRequestContributions"])
+    reviews = int(cc.get("totalPullRequestReviewContributions") or 0)
     issues = int(cc["totalIssueContributions"])
     repos = int(cc["totalRepositoryContributions"])
     restricted = int(cc["restrictedContributionsCount"])
+
+    def split_by_privacy(items: list[dict]) -> tuple[int, int]:
+        pub = 0
+        priv = 0
+        for item in items or []:
+            repo = item.get("repository") or {}
+            cnt = int((item.get("contributions") or {}).get("totalCount") or 0)
+            if repo.get("isPrivate"):
+                priv += cnt
+            else:
+                pub += cnt
+        return pub, priv
+
+    pub_commits, priv_commits = split_by_privacy(cc.get("commitContributionsByRepository") or [])
+    pub_prs, priv_prs = split_by_privacy(cc.get("pullRequestContributionsByRepository") or [])
+    pub_reviews, priv_reviews = split_by_privacy(cc.get("pullRequestReviewContributionsByRepository") or [])
+    pub_issues, priv_issues = split_by_privacy(cc.get("issueContributionsByRepository") or [])
+
+    repo_nodes = (cc.get("repositoryContributions") or {}).get("nodes") or []
+    priv_repos = sum(1 for n in repo_nodes if (n.get("repository") or {}).get("isPrivate"))
+    pub_repos = sum(1 for n in repo_nodes if not (n.get("repository") or {}).get("isPrivate"))
+
+    # If commit breakdown wasn't populated (unlikely), fall back cleanly to total commits
+    if pub_commits == 0 and priv_commits == 0 and commits > 0:
+        pub_commits = commits
+
+    # Private total works for BOTH token types:
+    # - read:user-only token -> private activity lands in restrictedContributionsCount
+    # - repo+read:user token -> private activity lands in isPrivate repository buckets
+    private_total = priv_commits + priv_prs + priv_reviews + priv_issues + priv_repos + restricted
+    public_other = max(0, total - pub_commits - private_total)
 
     today_day = min(today.day, total_days)
     active_days = sum(1 for d, c in days.items() if d <= today_day and c > 0)
@@ -192,16 +246,23 @@ def compute_stats(cc: dict, today: dt.date) -> dict:
         "days": days,
         "total": total,
         "commits": commits,
+        "pub_commits": pub_commits,
+        "priv_commits": priv_commits,
+        "private_total": private_total,
+        "public_other": public_other,
         "prs": prs,
+        "reviews": reviews,
         "issues": issues,
         "repos": repos,
+        "pub_repos": pub_repos,
+        "priv_repos": priv_repos,
         "restricted": restricted,
         "active_days": active_days,
         "peak_day": peak_day if peak_count > 0 else 0,
         "peak_count": peak_count,
         "max_streak": max_streak,
         "current_streak": cur,
-        "has_private": restricted > 0 or IS_EXTENDED_SCOPE,
+        "has_private": private_total > 0 or IS_EXTENDED_SCOPE,
     }
 
 
@@ -309,14 +370,16 @@ def render_contributions_svg(stats: dict, theme_name: str) -> str:
         )
 
     if stats["has_private"]:
-        m2_label, m2_val = "PRIVATE / RESTRICTED", stats["restricted"]
+        m2_label, m2_val = "PRIVATE ACTIVITY", stats["private_total"]
+        m3_label, m3_val = "PUBLIC REPOS / OTHER", stats["public_other"]
     else:
         m2_label, m2_val = "PULL REQUESTS &amp; ISSUES", stats["prs"] + stats["issues"]
+        m3_label, m3_val = "NEW REPOSITORIES", stats["repos"]
 
     meters = (
-        seg_meter(38, "PUBLIC COMMITS", stats["commits"], total, t["ink"])
+        seg_meter(38, "PUBLIC COMMITS", stats["pub_commits"], total, t["ink"])
         + seg_meter(328, m2_label, m2_val, total, t["accent"])
-        + seg_meter(618, "NEW REPOSITORIES", stats["repos"], total, t["ink_soft"])
+        + seg_meter(618, m3_label, m3_val, total, t["ink_soft"])
     )
 
     elapsed_pct = round(today_day / total_days * 100)
@@ -457,6 +520,9 @@ def main() -> int:
     update_readme_block(stats)
     print(
         f"Updated {stats['month_label']}: total={stats['total']}, "
+        f"pub_commits={stats['pub_commits']}, private_total={stats['private_total']} "
+        f"(priv_commits={stats['priv_commits']}, priv_repos={stats['priv_repos']}, restricted={stats['restricted']}), "
+        f"pub_other={stats['public_other']}, "
         f"active={stats['active_days']}/{stats['today_day']}, "
         f"peak={stats['peak_count']}@{stats['peak_day']}, "
         f"streak={stats['max_streak']}d (cur {stats['current_streak']}d), "
