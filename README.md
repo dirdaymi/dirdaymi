@@ -17,6 +17,7 @@
 
 ---
 
+<!-- TELEMETRY:START -->
 ### `[ 00 ]` TELEMETRY // CURRENT MONTH CONTRIBUTIONS (`DEC 2026`)
 
 <div align="center">
@@ -24,12 +25,13 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/contributions-month-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/contributions-month-light.svg" />
-  <img alt="December 2026 GitHub contributions: 87 total, 11 active days, peak 30 on 18 Dec" src="./assets/contributions-month-light.svg" width="100%" />
+  <img alt="DEC 2026 GitHub contributions: 92 total, 11 active days, peak 30 on 18 DEC" src="./assets/contributions-month-light.svg" width="100%" />
 </picture>
 
-<sub>`SOURCE: GITHUB GRAPHQL API` &nbsp;·&nbsp; `WINDOW: 2026-12-01 → 2026-12-31` &nbsp;·&nbsp; `SNAPSHOT: 2026-12-21` &nbsp;·&nbsp; `INCLUDES PRIVATE CONTRIBUTIONS`</sub>
+<sub>`AUTO-UPDATED DAILY` &nbsp;·&nbsp; `WINDOW: 2026-12-01 → 2026-12-31` &nbsp;·&nbsp; `SNAPSHOT: 2026-12-21` &nbsp;·&nbsp; `INCLUDES PRIVATE CONTRIBUTIONS`</sub>
 
 </div>
+<!-- TELEMETRY:END -->
 
 ---
 
