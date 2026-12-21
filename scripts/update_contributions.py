@@ -218,9 +218,16 @@ def compute_stats(cc: dict, today: dt.date) -> dict:
     if pub_commits == 0 and priv_commits == 0 and commits > 0:
         pub_commits = commits
 
-    # Private total works for BOTH token types:
-    # - read:user-only token -> private activity lands in restrictedContributionsCount
-    # - repo+read:user token -> private activity lands in isPrivate repository buckets
+    # When using a read:user-only token for the account owner, GitHub includes
+    # private totals in total*Contributions while omitting private nodes from
+    # *ByRepository / repositoryContributions (leaving restrictedContributionsCount=0).
+    # Subtracting the visible public counts recovers the EXACT private activity!
+    priv_commits = max(priv_commits, max(0, commits - pub_commits))
+    priv_prs = max(priv_prs, max(0, prs - pub_prs))
+    priv_reviews = max(priv_reviews, max(0, reviews - pub_reviews))
+    priv_issues = max(priv_issues, max(0, issues - pub_issues))
+    priv_repos = max(priv_repos, max(0, repos - pub_repos))
+
     private_total = priv_commits + priv_prs + priv_reviews + priv_issues + priv_repos + restricted
     public_other = max(0, total - pub_commits - private_total)
 
