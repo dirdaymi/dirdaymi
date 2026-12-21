@@ -195,6 +195,8 @@ def compute_stats(cc: dict, today: dt.date) -> dict:
         pub = 0
         priv = 0
         for item in items or []:
+            if not item:
+                continue
             repo = item.get("repository") or {}
             cnt = int((item.get("contributions") or {}).get("totalCount") or 0)
             if repo.get("isPrivate"):
@@ -208,7 +210,7 @@ def compute_stats(cc: dict, today: dt.date) -> dict:
     pub_reviews, priv_reviews = split_by_privacy(cc.get("pullRequestReviewContributionsByRepository") or [])
     pub_issues, priv_issues = split_by_privacy(cc.get("issueContributionsByRepository") or [])
 
-    repo_nodes = (cc.get("repositoryContributions") or {}).get("nodes") or []
+    repo_nodes = [n for n in ((cc.get("repositoryContributions") or {}).get("nodes") or []) if n]
     priv_repos = sum(1 for n in repo_nodes if (n.get("repository") or {}).get("isPrivate"))
     pub_repos = sum(1 for n in repo_nodes if not (n.get("repository") or {}).get("isPrivate"))
 
