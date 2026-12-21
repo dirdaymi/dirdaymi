@@ -277,7 +277,7 @@ def compute_stats(cc: dict, today: dt.date) -> dict:
 
 def render_contributions_svg(stats: dict, theme_name: str) -> str:
     t = THEMES[theme_name]
-    w, h = 880, 356
+    w, h = 880, 220
     pattern_id = f"dotGridContrib_{theme_name}"
     glass_id = f"glassContrib_{theme_name}"
 
@@ -292,7 +292,7 @@ def render_contributions_svg(stats: dict, theme_name: str) -> str:
     chart_x0 = 53.0
     chart_x1 = 827.0
     chart_step = (chart_x1 - chart_x0) / max(1, total_days - 1)
-    baseline_y = 253.0
+    baseline_y = 172.0
     dot_pitch = 9.0
     dot_r = 3.2
     max_rows = 10
@@ -345,13 +345,6 @@ def render_contributions_svg(stats: dict, theme_name: str) -> str:
                 chart_elems.append(
                     f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{dot_r}" fill="{fill}"/>'
                 )
-            if is_peak or is_today or cnt >= max(10, math.ceil(peak_count * 0.45)):
-                ly = baseline_y - (n_dots - 1) * dot_pitch - 8.5
-                lcolor = t["accent"] if (is_today or is_peak) else t["ink_soft"]
-                chart_elems.append(
-                    f'<text x="{cx:.1f}" y="{ly:.1f}" font-family="{MONO}" font-size="8.5" font-weight="700" fill="{lcolor}" text-anchor="middle">{cnt}</text>'
-                )
-
         if is_today:
             chart_elems.append(
                 f'<circle cx="{cx:.1f}" cy="{baseline_y + 10:.1f}" r="2" fill="{t["accent"]}"/>'
@@ -364,43 +357,7 @@ def render_contributions_svg(stats: dict, theme_name: str) -> str:
                 f'<text x="{cx:.1f}" y="{baseline_y + 24:.1f}" font-family="{MONO}" font-size="9" font-weight="{fw}" fill="{lbl_color}" text-anchor="middle">{day:02d}</text>'
             )
 
-    def seg_meter(x: float, label: str, value: int, denom: int, color: str) -> str:
-        pct = (value / denom * 100.0) if denom > 0 else 0.0
-        n_segs = 20
-        filled = round(n_segs * (value / denom)) if denom > 0 else 0
-        segs = [
-            f'<rect x="{x + i * 11.4:.1f}" y="326" width="8" height="6" rx="1.8" fill="{color if i < filled else t["bar_track"]}"/>'
-            for i in range(n_segs)
-        ]
-        return (
-            f'<text x="{x}" y="315" font-family="{MONO}" font-size="8.8" letter-spacing="1.0" fill="{t["muted"]}">{label}</text>'
-            f'<text x="{x + 225}" y="315" font-family="{MONO}" font-size="9.2" font-weight="700" fill="{t["ink"]}" text-anchor="end">{value} ({pct:.0f}%)</text>'
-            + "".join(segs)
-        )
-
-    if stats["has_private"]:
-        m2_label, m2_val = "PRIVATE ACTIVITY", stats["private_total"]
-        m3_label, m3_val = "PUBLIC REPOS / OTHER", stats["public_other"]
-    else:
-        m2_label, m2_val = "PULL REQUESTS &amp; ISSUES", stats["prs"] + stats["issues"]
-        m3_label, m3_val = "NEW REPOSITORIES", stats["repos"]
-
-    meters = (
-        seg_meter(38, "PUBLIC COMMITS", stats["pub_commits"], total, t["ink"])
-        + seg_meter(328, m2_label, m2_val, total, t["accent"])
-        + seg_meter(618, m3_label, m3_val, total, t["ink_soft"])
-    )
-
-    elapsed_pct = round(today_day / total_days * 100)
-    peak_sub = f"{peak_day:02d} {MONTH_ABBR[stats['month']]}" if peak_count > 0 else "—"
-    total_dot_x = 38 + max(1, len(str(total))) * 22 + 12
-    peak_sub_x = 462 + max(1, len(str(peak_count))) * 22 + 14
-
-    aria = (
-        f"GitHub contributions for {stats['month_label']}: "
-        f"{total} total contributions, {stats['active_days']} active days, "
-        f"peak {peak_count} on {peak_sub}"
-    )
+    aria = f"GitHub activity pulse for {stats['month_label']}"
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{aria}">
   <defs>
@@ -423,51 +380,17 @@ def render_contributions_svg(stats: dict, theme_name: str) -> str:
   <circle cx="38" cy="22.5" r="4" fill="{t["accent"]}"/>
   <text x="50" y="26.5" font-family="{MONO}" font-size="11" font-weight="600" letter-spacing="1.6" fill="{t["ink"]}">ACTIVITY.TELEMETRY // {stats["month_label"]}</text>
 
-  <text x="646" y="26.5" font-family="{MONO}" font-size="10" letter-spacing="1.1" fill="{t["muted"]}" text-anchor="end">MONTH PROGRESS {today_day}/{total_days} ({elapsed_pct}%)</text>
   <rect x="662" y="11" width="188" height="23" rx="11.5" fill="{t["pill_bg"]}" stroke="{t["border"]}" stroke-width="1"/>
   <text x="756" y="26" font-family="{MONO}" font-size="9.8" font-weight="600" letter-spacing="1.0" fill="{t["ink"]}" text-anchor="middle">UPDATED · {stats["snapshot_label"]}</text>
 
-  <!-- KPI row (4 cells) -->
-  <line x1="0.75" y1="128" x2="{w - 0.75}" y2="128" stroke="{t["border"]}" stroke-width="1"/>
-  <line x1="220" y1="44" x2="220" y2="128" stroke="{t["border"]}" stroke-width="1"/>
-  <line x1="440" y1="44" x2="440" y2="128" stroke="{t["border"]}" stroke-width="1"/>
-  <line x1="660" y1="44" x2="660" y2="128" stroke="{t["border"]}" stroke-width="1"/>
-
-  <!-- KPI 1: Total -->
-  <text x="38" y="68" font-family="{MONO}" font-size="9.2" letter-spacing="1.4" fill="{t["muted"]}">TOTAL CONTRIBUTIONS</text>
-  <text x="38" y="109" font-family="{MONO}" font-size="38" font-weight="700" letter-spacing="-1.5" fill="{t["ink"]}">{total}</text>
-  <circle cx="{total_dot_x}" cy="96" r="3.5" fill="{t["accent"]}"/>
-  <text x="{total_dot_x + 11}" y="100" font-family="{MONO}" font-size="9.5" letter-spacing="0.8" fill="{t["muted"]}">{MONTH_ABBR[stats["month"]]}</text>
-
-  <!-- KPI 2: Active days -->
-  <text x="242" y="68" font-family="{MONO}" font-size="9.2" letter-spacing="1.4" fill="{t["muted"]}">ACTIVE DAYS</text>
-  <text x="242" y="109" font-family="{MONO}" font-size="38" font-weight="700" letter-spacing="-1.5" fill="{t["ink"]}">{stats["active_days"]:02d}</text>
-  <text x="302" y="100" font-family="{MONO}" font-size="11" letter-spacing="0.6" fill="{t["muted"]}">/ {today_day} ELAPSED</text>
-
-  <!-- KPI 3: Peak day -->
-  <text x="462" y="68" font-family="{MONO}" font-size="9.2" letter-spacing="1.4" fill="{t["muted"]}">PEAK DAY</text>
-  <text x="462" y="109" font-family="{MONO}" font-size="38" font-weight="700" letter-spacing="-1.5" fill="{t["accent"]}">{peak_count}</text>
-  <text x="{peak_sub_x}" y="100" font-family="{MONO}" font-size="11" letter-spacing="0.6" fill="{t["muted"]}">{peak_sub}</text>
-
-  <!-- KPI 4: Streaks -->
-  <text x="682" y="68" font-family="{MONO}" font-size="9.2" letter-spacing="1.4" fill="{t["muted"]}">MAX STREAK</text>
-  <text x="682" y="109" font-family="{MONO}" font-size="38" font-weight="700" letter-spacing="-1.5" fill="{t["ink"]}">{stats["max_streak"]:02d}<tspan font-size="16" font-weight="600" fill="{t["muted"]}">D</tspan></text>
-  <text x="760" y="100" font-family="{MONO}" font-size="10" letter-spacing="0.6" fill="{t["muted"]}">CUR {stats["current_streak"]:02d}D</text>
-
   <!-- Dot-matrix daily pulse chart -->
-  <text x="38" y="148" font-family="{MONO}" font-size="9" letter-spacing="1.4" fill="{t["muted"]}">DAILY PULSE MATRIX  //  DAY 01 — {total_days:02d}</text>
-  <circle cx="690" cy="145" r="2.8" fill="{t["ink"]}"/>
-  <text x="698" y="148" font-family="{MONO}" font-size="8.6" letter-spacing="0.9" fill="{t["muted"]}">ACTIVE</text>
-  <circle cx="752" cy="145" r="2.8" fill="{t["accent"]}"/>
-  <text x="760" y="148" font-family="{MONO}" font-size="8.6" letter-spacing="0.9" fill="{t["muted"]}">PEAK / TODAY</text>
+  <text x="38" y="78" font-family="{MONO}" font-size="9" letter-spacing="1.4" fill="{t["muted"]}">DAILY PULSE MATRIX  //  DAY 01 — {total_days:02d}</text>
+  <circle cx="752" cy="75" r="2.8" fill="{t["ink"]}"/>
+  <text x="760" y="78" font-family="{MONO}" font-size="8.6" letter-spacing="0.9" fill="{t["muted"]}">ACTIVE</text>
+  <circle cx="815" cy="75" r="2.8" fill="{t["accent"]}"/>
+  <text x="823" y="78" font-family="{MONO}" font-size="8.6" letter-spacing="0.9" fill="{t["muted"]}">TODAY</text>
 
   {"".join(chart_elems)}
-
-  <!-- Bottom breakdown strip -->
-  <line x1="0.75" y1="292" x2="{w - 0.75}" y2="292" stroke="{t["border"]}" stroke-width="1"/>
-  <line x1="294" y1="292" x2="294" y2="{h - 0.75}" stroke="{t["border"]}" stroke-width="1"/>
-  <line x1="586" y1="292" x2="586" y2="{h - 0.75}" stroke="{t["border"]}" stroke-width="1"/>
-  {meters}
 
   {crosshair(18, h - 18, t["cross"], 3.0)}
   {crosshair(w - 18, h - 18, t["cross"], 3.0)}
@@ -484,8 +407,6 @@ def update_readme_block(stats: dict) -> None:
     if start_marker not in text or end_marker not in text:
         return
 
-    scope_label = "INCLUDES PRIVATE CONTRIBUTIONS" if stats["has_private"] else "PUBLIC ACTIVITY"
-    peak_sub = f"{stats['peak_day']:02d} {MONTH_ABBR[stats['month']]}" if stats["peak_count"] > 0 else "—"
     block = f"""{start_marker}
 ### `[ 00 ]` TELEMETRY // CURRENT MONTH CONTRIBUTIONS (`{stats["month_label"]}`)
 
@@ -494,10 +415,8 @@ def update_readme_block(stats: dict) -> None:
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/contributions-month-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/contributions-month-light.svg" />
-  <img alt="{stats["month_label"]} GitHub contributions: {stats["total"]} total, {stats["active_days"]} active days, peak {stats["peak_count"]} on {peak_sub}" src="./assets/contributions-month-light.svg" width="100%" />
+  <img alt="{stats["month_label"]} GitHub activity pulse" src="./assets/contributions-month-light.svg" width="100%" />
 </picture>
-
-<sub>`AUTO-UPDATED DAILY` &nbsp;·&nbsp; `WINDOW: {stats["year"]:04d}-{stats["month"]:02d}-01 → {stats["year"]:04d}-{stats["month"]:02d}-{stats["total_days"]:02d}` &nbsp;·&nbsp; `SNAPSHOT: {stats["snapshot_iso"]}` &nbsp;·&nbsp; `{scope_label}`</sub>
 
 </div>
 {end_marker}"""
