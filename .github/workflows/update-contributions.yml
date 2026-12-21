@@ -1,0 +1,41 @@
+name: Update Monthly Contributions
+
+on:
+  schedule:
+    # Run every 6 hours (UTC) for a fresh dynamic dashboard
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  telemetry:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout profile repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Regenerate current-month contribution SVGs
+        env:
+          GH_USERNAME: dirdaymi
+          GITHUB_TOKEN: ${{ github.token }}
+          PROFILE_STATS_TOKEN: ${{ secrets.PROFILE_STATS_TOKEN }}
+        run: python scripts/update_contributions.py
+
+      - name: Commit and push updated telemetry
+        run: |
+          if git diff --quiet assets/contributions-month-light.svg assets/contributions-month-dark.svg README.md; then
+            echo "No telemetry changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/contributions-month-light.svg assets/contributions-month-dark.svg README.md
+          git commit -m "chore(telemetry): update monthly contributions [skip ci]"
+          git push
