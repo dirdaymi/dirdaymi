@@ -41,6 +41,16 @@ I design, segment, harden, and monitor reliable infrastructures - from perimeter
 
 > **`?` STATUS:** Seeking a **6-month graduation internship (PFE) in 2027** - `Infrastructure Security` � `Cloud Security` � `SOC / Blue Team` � `DevSecOps` � `IT Risk Management`
 
+<div align="center">
+
+| `●` FOCUS | DETAIL |
+| :--- | :--- |
+| `OBJECTIF` | Stage PFE 6 mois — 2027 · Sécurité des réseaux/infrastructures · Cloud Security · SOC / Blue Team · Gestion des risques SI |
+| `EN CE MOMENT` | Détection SIEM/IDS (Wazuh · Suricata) · PKI & chaîne de confiance X.509 · Chiffrement appliqué (AES-256-GCM · RSA-OAEP) · Segmentation & filtrage périmétrique (OPNsense · pfSense · WireGuard · Squid) |
+| `DISPONIBILITÉ` | Dès janvier 2027 — Casablanca, Maroc · Télétravail / hybride accepté |
+
+</div>
+
 ---
 
 ### `[ 02 ]` PROJECTS // SELECTED WORK
@@ -74,6 +84,30 @@ I design, segment, harden, and monitor reliable infrastructures - from perimeter
 | [**Synthese-emails-app**](https://github.com/dirdaymi/Synthese-emails-app) | `-` | Email summarization / synthesis application. |
 
 </details>
+
+---
+
+### `[ 02.b ]` STAGE // COMPUTIME S.A.R.L. (ALTERNANCE)
+
+| REPO | STACK | DESCRIPTION | ACCÈS |
+| :--- | :--- | :--- | :--- |
+| **Stage-computime** | `HTML` `CSS` `JS` | Compte-rendu complet de mon stage en alternance chez **Computime Sarl** (Casablanca) : topologies réseau redondantes (GNS3, OSPF, VRRP, Rapid-PVST+), firewall pfSense haute disponibilité (CARP/pfsync, Multi-WAN, OpenVPN + PKI interne), VMware ESXi 7, SAN/iSCSI, TrueNAS, Windows Server (AD DS, GPO). | [Repo](https://github.com/dirdaymi/Stage-computime) |
+
+---
+
+### `[ 02.c ]` AUTRES RÉPOSITORIES // RÉCENTS & OUTILS
+
+| REPO | STACK | DESCRIPTION |
+| :--- | :--- | :--- |
+| [**ceh-secucorp**](https://github.com/dirdaymi/ceh-secucorp) | `Shell` `Wazuh` `CEH` | Blue Team / SOC défensif : détection, corrélation, alertes et documentation d'intrusions et malwares via agents Wazuh. Projet SecuCorp INC-2026-001, Mundiapolis 2026-2027. |
+| [**siem-forensique-secucorp**](https://github.com/dirdaymi/siem-forensique-secucorp) | `PowerShell` | Forensique SIEM et analyse d'incidents de sécurité. |
+| [**ARTEX**](https://github.com/dirdaymi/ARTEX) | `Go` | Système autonome de test de pénétration (pentesting) basé sur l'IA, auto-hébergé, preuves étayées. Continuation communautaire d'Autumn-27/ARTEX. |
+| [**Operation-Phantom32**](https://github.com/dirdaymi/Operation-Phantom32) | `C/C++` | Firmware de sécurité sans fil ESP32 : déauth WiFi, attaques BLE, scan AirTag, détection de skimmers, dashboard web, flasher navigateur. |
+| [**Plumb**](https://github.com/dirdaymi/Plumb) | — | Système multi-agent autonome de recherche de 0-day pour logiciels propriétaires, vérification RCE en direct et traces de raisonnement complètes. |
+| [**Decepticon**](https://github.com/dirdaymi/Decepticon) | — | Agent de hacking autonome pour Red Team. |
+| [**CEHv12Notes**](https://github.com/dirdaymi/CEHv12Notes) | — | Notes de préparation à la certification CEH v12. |
+| [**portfolio**](https://github.com/dirdaymi/portfolio) | `JavaScript` | Site portfolio personnel (amlouki.me). |
+| [**awesome-free-ai-apis**](https://github.com/dirdaymi/awesome-free-ai-apis) | — | 89 fournisseurs d'API IA gratuites vérifiées, 458 modèles gratuits, jusqu'à 200 000 requêtes/mois. |
 
 ---
 
