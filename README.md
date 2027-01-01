@@ -18,14 +18,14 @@
 ---
 
 <!-- TELEMETRY:START -->
-### `[ 00 ]` TELEMETRY // CURRENT MONTH CONTRIBUTIONS (`DEC 2026`)
+### `[ 00 ]` TELEMETRY // CURRENT MONTH CONTRIBUTIONS (`JAN 2027`)
 
 <div align="center">
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/contributions-month-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/contributions-month-light.svg" />
-  <img alt="DEC 2026 GitHub activity pulse" src="./assets/contributions-month-light.svg" width="100%" />
+  <img alt="JAN 2027 GitHub activity pulse" src="./assets/contributions-month-light.svg" width="100%" />
 </picture>
 
 </div>
